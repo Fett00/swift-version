@@ -5,8 +5,8 @@ extension Version: LosslessStringConvertible {
 
         guard !description.isEmpty else { return nil }
 
-        let prereleaseStart = description.firstIndex(of: "-")
         let metadataStart = description.firstIndex(of: "+")
+        let prereleaseStart = description[..<(metadataStart ?? description.endIndex)].firstIndex(of: "-")
         let startWithV = description.hasPrefix("v")
 
         let startOfMainPart = startWithV ? description.index(description.startIndex, offsetBy: 1) : description.startIndex
@@ -54,8 +54,8 @@ extension Version: ExpressibleByStringLiteral {
     /// ```
     public init(stringLiteral value: StringLiteralType) {
 
-        let prereleaseStart = value.firstIndex(of: "-")
         let metadataStart = value.firstIndex(of: "+")
+        let prereleaseStart = value[..<(metadataStart ?? value.endIndex)].firstIndex(of: "-")
         let startWithV = value.hasPrefix("v")
 
         let startOfMainPart = startWithV ? value.index(value.startIndex, offsetBy: 1) : value.startIndex

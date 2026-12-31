@@ -43,6 +43,25 @@ struct BasicTests {
         #expect(Version.init("") == nil)
     }
 
+    @Test func hyphenatedBuildMetadataTest() throws {
+        let input = "1.2.3+build-42.sha-abc"
+        let version = try #require(Version(input))
+        #expect(version.prereleaseIdentifiers.isEmpty)
+        #expect(version.metadataIdentifiers == ["build-42", "sha-abc"])
+        #expect(version.description == input)
+
+        let literal: Version = "v1.2.3+build-42"
+        #expect(literal.description == "1.2.3+build-42")
+
+        let data = try JSONEncoder().encode(input)
+        let decoded = try JSONDecoder().decode(Version.self, from: data)
+        #expect(decoded.description == input)
+
+        let prerelease: Version = "1.2.3-rc-1+build-42"
+        #expect(prerelease.prereleaseIdentifiers == ["rc-1"])
+        #expect(prerelease.metadataIdentifiers == ["build-42"])
+    }
+
     @Test func initFromBasicLiteralTest() async throws {
         #expect(Version(major: 10, minor: 0, patch: 0).description == "10.0.0")
         #expect(Version(major: 10, minor: 1, patch: 0).description == "10.1.0")
